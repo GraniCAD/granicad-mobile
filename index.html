@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1e21">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ГраниCAD">
+<title>ГраниCAD — мобильный просмотр</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<div id="login" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="brand-mark">Г</span>
+      <div>
+        <h1>ГраниCAD</h1>
+        <p>Мобильный просмотр</p>
+      </div>
+    </div>
+    <p class="auth-lead">Войдите через Google-аккаунт, привязанный к организации.</p>
+    <div id="googleBtn" class="google-btn"></div>
+    <div id="loginMsg" class="auth-msg"></div>
+    <div class="auth-note">Только просмотр. Изменения доступны на рабочем компьютере.</div>
+  </div>
+</div>
+
+<div id="app" class="app" hidden>
+  <header class="app-header">
+    <div class="brand-row">
+      <div class="brand-mini">
+        <span class="brand-mark small">Г</span>
+        <div>
+          <b>ГраниCAD</b>
+          <small>мобильный просмотр</small>
+        </div>
+      </div>
+      <button id="logoutBtn" class="icon-btn" type="button" title="Выйти">Выйти</button>
+    </div>
+    <div class="user-row">
+      <div class="user-info">
+        <span id="userEmail">—</span>
+        <span id="userRole" class="role-pill">—</span>
+      </div>
+      <label id="orgWrap" class="org-select" hidden>
+        <span>Организация</span>
+        <select id="orgSelect"></select>
+      </label>
+      <span id="readBadge" class="read-badge">Только просмотр</span>
+    </div>
+  </header>
+
+  <nav class="main-tabs" id="mainTabs">
+    <button type="button" class="on" data-view="orders">Заказы</button>
+    <button type="button" data-view="mount">Монтаж</button>
+  </nav>
+
+  <main class="app-main">
+    <section id="ordersView" class="view">
+      <div class="view-head">
+        <div>
+          <h2>Заказы</h2>
+          <span id="ordersCount" class="count-line"></span>
+        </div>
+        <button id="refreshBtn" class="icon-btn" type="button" title="Обновить">⟳</button>
+      </div>
+
+      <div class="order-subtabs" id="orderTabs">
+        <button type="button" class="on" data-otab="cur">Текущие</button>
+        <button type="button" data-otab="work">В работе</button>
+        <button type="button" data-otab="arch">Архив</button>
+        <button type="button" data-otab="cutter">Резчику</button>
+        <button type="button" data-otab="artist">Художнику</button>
+      </div>
+
+      <label class="search-line">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="orderSearch" type="search" placeholder="Поиск по заказам" autocomplete="off" spellcheck="false">
+      </label>
+
+      <div id="ordersList" class="card-list"></div>
+    </section>
+
+    <section id="mountView" class="view" hidden>
+      <div class="view-head mount-head">
+        <div>
+          <h2>Монтаж</h2>
+          <span id="mountCount" class="count-line"></span>
+        </div>
+        <div class="year-nav">
+          <button id="yearPrev" class="icon-btn" type="button" title="Предыдущий год">‹</button>
+          <b id="yearLabel">—</b>
+          <button id="yearNext" class="icon-btn" type="button" title="Следующий год">›</button>
+        </div>
+      </div>
+      <div id="mountList" class="mount-list"></div>
+    </section>
+
+    <p id="syncStatus" class="sync-status">—</p>
+  </main>
+
+  <div id="orderSheet" class="sheet" hidden>
+    <div class="sheet-backdrop" data-sheet-close></div>
+    <article class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <h3 id="sheetTitle">Заказ</h3>
+        <button class="icon-btn" type="button" data-sheet-close title="Закрыть">✕</button>
+      </div>
+      <div id="sheetBody" class="sheet-body"></div>
+    </article>
+  </div>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="mobile.js"></script>
+</body>
+</html>
