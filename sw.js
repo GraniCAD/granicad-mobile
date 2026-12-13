@@ -1,5 +1,5 @@
 /* ГраниCAD — мобильный PWA: кэш оболочки. API-запросы кэшируются в mobile.js. */
-const CACHE = 'granicad-mobile-v1';
+const CACHE = 'granicad-mobile-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,12 @@ const ASSETS = [
   './mobile.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-384.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon-180.png',
+  './icons/favicon-16.png',
+  './icons/favicon-32.png'
 ];
 
 self.addEventListener('install', event => {
